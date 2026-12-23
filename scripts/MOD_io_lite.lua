@@ -66,12 +66,15 @@ function module.watch(pin, debounce, idle)
     gpio.mode(pin, gpio.INT, gpio.PULLUP)
     gpio.trig(pin, "both", pin_change_int)
     io_timer:alarm(1000, tmr.ALARM_SINGLE, function() pin_timer(0) end)
---    print("Watching IO pin "..pin.." (id "..io..") debounced "..debounce.."ms")
+    print("Watching IO pin "..pin.." (idle "..idle..", debounce "..debounce.."ms)")
 end
 
 
 function module.input(pin)
-    gpio.mode(pin, gpio.INPUT)
+    if pin ~= io_pin then
+        -- only configure pin as input if we aren't watching it
+        gpio.mode(pin, gpio.INPUT)
+    end
     if gpio.LOW == gpio.read(pin) then
         return 0
     else
@@ -81,6 +84,10 @@ end
 
 
 function module.output(pin,value)
+    if pin == io_pin then
+        print("FATAL trying to output to watched pin")
+        return
+    end
     gpio.mode(pin, gpio.OUTPUT)
     if value == 0 then
         gpio.write(pin, gpio.LOW)

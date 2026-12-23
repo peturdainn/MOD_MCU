@@ -77,7 +77,16 @@ end
 
 
 function module.input(pin)
-    gpio.mode(pin, gpio.INPUT)
+	local io
+	local watched = 0
+    for io = 1, io_count do
+        if io_pin[io] == pin then
+			watched = 1
+		end
+    end
+	if watched ~= 1 then
+		gpio.mode(pin, gpio.INPUT)
+	end
     if gpio.LOW == gpio.read(pin) then
         return 0
     else
@@ -87,6 +96,17 @@ end
 
 
 function module.output(pin,value)
+	local io
+	local watched = 0
+    for io = 1, io_count do
+        if io_pin[io] == pin then
+			watched = 1
+		end
+    end
+	if watched == 1 then
+		print("FATAL error output to watched pin")
+		return
+	end
     gpio.mode(pin, gpio.OUTPUT)
     if value == 0 then
         gpio.write(pin, gpio.LOW)
