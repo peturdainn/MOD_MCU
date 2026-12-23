@@ -49,6 +49,7 @@ end
 
 function module.log(logstring)
     module.send(mod_log_url..logstring)
+    print(logstring)
 end
 function module.init(base_url,log_url)
     if base_url ~= nil then
