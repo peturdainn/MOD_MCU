@@ -10,7 +10,7 @@ local temperature_comp = 0
 local mod_timer
 
 local function on_ds_read(temps)
-    local temperature = -666
+    local temperature = -666 - temperature_comp
     if ds.sens then
         for addr, temp in pairs(temps) do
             temperature = temp
@@ -32,7 +32,7 @@ function module.init(time, pin, compensation, callback)
     mod_callback = callback
     temperature_comp = compensation
     if time ~= 0 then
-    mod_timer = tmr.create()
+        mod_timer = tmr.create()
         mod_timer:alarm(time, tmr.ALARM_AUTO, module.do_now)
     end
 end
