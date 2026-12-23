@@ -1,7 +1,7 @@
 -- NodeMCU lua modules for quickly building apps
--- (c) 2022 Peter D'Hoye @peturdainn
+-- (c) 2027 Peter D'Hoye @peturdainn
 
-_G.MOD_Version = "2.3"
+_G.MOD_Version = "2.4"
 _G.APP_Version = ""  	-- set in your app
 _G.APP_Name = ""     	-- set in your app
 
