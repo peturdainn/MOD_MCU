@@ -24,7 +24,7 @@ Flash your ESP8266 with an integer build of NodeMCU (these scripts work with v3.
 A typical project consists of an init, app and a selection of modules, enabled in cfg_mod.lua
 Note that some included helper code was taken over from the NodeMCU project, like (fifo)sock and ds18b20.
 However, the ds18b20 included here was heavily stripped for memory usage and only deals with integer math and degrees C!
-So, edit app, cfg files and cdg_mod, then load the whole ting on your ESP8266 and off you go.
+So, edit app, cfg files and cdg_mod, then load the whole thing on your ESP8266 and off you go.
 Your app *must* call the init method for each module you want to use!
 Times are in ms
 
